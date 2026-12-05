@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>هدية من قلب أم إلى ابنتها الغالية | رحلة ١٨ عاماً من الحب</title>
+
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة Three.js لورود 3D حقيقية تدور وتتساقط -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#FFF0F5',
+                        softRose: '#FFD6E7',
+                        rosePink: '#FF85B3',
+                        royalCrimson: '#D81B60',
+                        velvet: '#9D174D',
+                        deepWine: '#5E0B2B',
+                        goldFoil: '#D4AF37',
+                        champagne: '#F5E6B8'
+                    },
+                    fontFamily: {
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        amiri: ['"Amiri"', 'serif'],
+                        tajawal: ['"Tajawal"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE0EC 35%, #FFD1E3 70%, #FFF5F8 100%);
+            color: #4A0E24;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* شريط التمرير الوردي والذهبي */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF85B3, #9D174D);
+            border-radius: 10px;
+            border: 2px solid #FFF0F5;
+        }
+
+        /* خلفية الورود ثلاثية الأبعاد 3D */
+        #roses-3d-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* طبقة تطاير القلوب والورود عند اللمس أو النقر */
+        #burst-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9995;
+        }
+
+        /* البطاقات الملكية بدرجات الوردي والذهبي */
+        .royal-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 245, 0.93) 55%, rgba(255, 214, 231, 0.92) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 14px 36px rgba(157, 23, 77, 0.12), inset 0 0 22px rgba(255, 182, 193, 0.35);
+            position: relative;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .royal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 44px rgba(157, 23, 77, 0.2), inset 0 0 26px rgba(212, 175, 55, 0.25);
+            border-color: #D4AF37;
+        }
+
+        /* إطار الصور المزخرف بالذهب والوردي */
+        .ornate-frame {
+            padding: 11px;
+            background: linear-gradient(135deg, #F5E6B8 0%, #D4AF37 25%, #FF85B3 50%, #D4AF37 75%, #F5E6B8 100%);
+            border-radius: 26px;
+            box-shadow: 0 14px 32px rgba(157, 23, 77, 0.22);
+        }
+
+        .ornate-frame-inner {
+            border-radius: 18px;
+            overflow: hidden;
+            background: #FFE4EE;
+            border: 3px solid #FFF;
+            position: relative;
+        }
+
+        /* =========================================================
+           شاشة الهدية الافتتاحية (مضمونة الفتح 100% على الهاتف والكمبيوتر)
+        ========================================================= */
+        #gift-intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: radial-gradient(circle at center, #FFD6E7 0%, #F48FB1 45%, #880E4F 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+            touch-action: manipulation;
+        }
+
+        #gift-intro-screen.intro-hidden {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gift-stage {
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gift-box-container {
+            width: 210px;
+            height: 210px;
+            position: relative;
+            animation: gentleFloat 3s ease-in-out infinite;
+            transition: transform 0.4s ease;
+        }
+
+        .gift-stage:active .gift-box-container,
+        .gift-stage:hover .gift-box-container {
+            transform: scale(1.06);
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+
+        .gift-body {
+            width: 190px;
+            height: 142px;
+            background: linear-gradient(135deg, #FF7597 0%, #D81B60 55%, #880E4F 100%);
+            border-radius: 16px;
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            border: 2.5px solid #F5E6B8;
+            box-shadow: 0 22px 45px rgba(74, 14, 36, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-ribbon-vertical {
+            position: absolute;
+            width: 32px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #D4AF37, #FFF6CC, #D4AF37);
+        }
+
+        .gift-ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(180deg, #D4AF37, #FFF6CC, #D4AF37);
+        }
+
+        .gift-lid {
+            width: 210px;
+            height: 48px;
+            background: linear-gradient(135deg, #FF94B2 0%, #E91E63 55%, #9D174D 100%);
+            border-radius: 14px;
+            position: absolute;
+            top: 26px;
+            left: 0;
+            border: 2.5px solid #F5E6B8;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+            z-index: 4;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.75s ease;
+            display: flex;
+            justify-content: center;
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92px;
+            height: 44px;
+            z-index: 5;
+            transition: transform 0.75s ease, opacity 0.75s ease;
+        }
+
+        /* حركة فتح الغطاء عند الضغط */
+        .gift-opened .gift-lid {
+            transform: translateY(-120px) rotate(-22deg) scale(1.08);
+            opacity: 0;
+        }
+
+        .gift-opened .gift-bow {
+            transform: translateX(-50%) translateY(-140px) scale(0.2);
+            opacity: 0;
+        }
+
+        /* الختم الذهبي النابض */
+        @keyframes pulseSeal {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            50% { transform: scale(1.07); box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+        }
+        .golden-seal {
+            animation: pulseSeal 2s infinite;
+        }
+
+        /* الأزرار الملكية */
+        .btn-royal {
+            background: linear-gradient(135deg, #E91E63 0%, #9D174D 55%, #6B0F35 100%);
+            color: #FFF;
+            border: 2px solid #F5E6B8;
+            box-shadow: 0 10px 24px rgba(157, 23, 77, 0.38);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .btn-royal:hover, .btn-royal:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 30px rgba(157, 23, 77, 0.5), 0 0 14px rgba(212, 175, 55, 0.65);
+        }
+
+        /* خط الزمن العمودي */
+        .timeline-line {
+            position: absolute;
+            right: 50%;
+            transform: translateX(50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #D4AF37 4%, #FF85B3 50%, #D4AF37 96%, transparent);
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line {
+                right: 18px;
+                transform: none;
+            }
+        }
+
+        /* الظرف التفاعلي في صندوق الأسرار */
+        .envelope-card {
+            perspective: 1000px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.5s ease;
+        }
+        .envelope-card:hover .envelope-flap,
+        .envelope-card:active .envelope-flap {
+            transform: rotateX(165deg);
+        }
+
+        /* نافذة الرسالة المنبثقة */
+        .royal-parchment {
+            background: linear-gradient(180deg, #FFFDF9 0%, #FFF0F5 100%);
+            border: 3px solid #D4AF37;
+            box-shadow: 0 25px 65px rgba(94, 11, 43, 0.5), inset 0 0 35px rgba(255, 182, 193, 0.35);
+        }
+
+        /* دوران أسطوانة الموسيقى */
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .disc-spinning {
+            animation: spinDisc 5s linear infinite;
+        }
+
+        /* لهب الشموع الـ 18 */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.18) rotate(3deg); opacity: 0.85; }
+        }
+        .candle-flame {
+            animation: flameFlicker 0.8s infinite alternate;
+            transform-origin: bottom center;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rosePink selection:text-white">
+
+    <!-- خلفية الورود ثلاثية الأبعاد (Three.js) -->
+    <canvas id="roses-3d-canvas"></canvas>
+    <!-- طبقة النقر لتطاير القلوب والورود -->
+    <canvas id="burst-canvas"></canvas>
+
+    <!-- =========================================================
+         1. شاشة الهدية الافتتاحية (تفتح بلمسة واحدة أو نقرة فوراً)
+    ========================================================== -->
+    <div id="gift-intro-screen">
+        <!-- زخارف زوايا أرابيسك ذهبية -->
+        <svg class="absolute top-4 right-4 w-20 h-20 md:w-28 md:h-28 text-champagne opacity-75 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M95,5 Q50,5 50,50 Q50,5 5,5 M95,5 Q95,50 50,50 Q95,50 95,95"/>
+            <circle cx="50" cy="50" r="7" fill="#D4AF37"/>
+        </svg>
+        <svg class="absolute bottom-4 left-4 w-20 h-20 md:w-28 md:h-28 text-champagne opacity-75 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M95,5 Q50,5 50,50 Q50,5 5,5 M95,5 Q95,50 50,50 Q95,50 95,95"/>
+            <circle cx="50" cy="50" r="7" fill="#D4AF37"/>
+        </svg>
+
+        <div class="text-center max-w-2xl mx-auto z-10">
+            <div class="inline-block px-5 py-1.5 rounded-full bg-deepWine/45 border border-champagne text-white text-xs sm:text-sm md:text-base font-bold mb-4 shadow-lg">
+                ✨ بمناسبة بلوغكِ عامكِ الثامن عشر ✨
+            </div>
+
+            <h1 class="font-ruqaa text-4xl sm:text-5xl md:text-6xl text-white drop-shadow-[0_4px_14px_rgba(94,11,43,0.7)] mb-3 leading-tight">
+                من قلب أمٍّ عاشقٍ.. إلى قرة عينها
+            </h1>
+
+            <p class="font-amiri text-lg sm:text-xl md:text-2xl text-blush mb-8 leading-relaxed px-2">
+                صنعتُ لكِ هذا العالم الوردي ليحكي قصة أجمل ١٨ عاماً في حياتي.. منذ أن كنتِ نبضةً صغيرة تحت قلبي، وحتى أصبحتِ أجمل زهرة تملأ الكون بهجةً.
+            </p>
+
+            <!-- منطقة الصندوق والزر التفاعلي -->
+            <div id="gift-trigger-area" class="gift-stage">
+                <div id="gift-box-3d" class="gift-box-container mb-6">
+                    <!-- الفيونكة الذهبية -->
+                    <div class="gift-bow">
+                        <svg viewBox="0 0 120 60" class="w-full h-full drop-shadow-md">
+                            <path d="M60,45 C28,8 4,18 14,45 C22,60 50,50 60,45 Z" fill="#D4AF37" stroke="#FFF6CC" stroke-width="2"/>
+                            <path d="M60,45 C92,8 116,18 106,45 C98,60 70,50 60,45 Z" fill="#D4AF37" stroke="#FFF6CC" stroke-width="2"/>
+                            <circle cx="60" cy="44" r="10" fill="#FFF6CC" stroke="#B8860B" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <!-- غطاء الصندوق -->
+                    <div class="gift-lid">
+                        <div class="w-8 h-full bg-gradient-to-r from-goldFoil via-champagne to-goldFoil"></div>
+                    </div>
+
+                    <!-- جسم الصندوق -->
+                    <div class="gift-body">
+                        <div class="gift-ribbon-vertical"></div>
+                        <div class="gift-ribbon-horizontal"></div>
+                        <div class="golden-seal relative z-10 w-16 h-16 rounded-full bg-velvet border-2 border-champagne flex flex-col items-center justify-center text-champagne shadow-lg">
+                            <span class="font-ruqaa text-base leading-none">١٨</span>
+                            <span class="text-[11px] font-bold">عاماً</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="open-gift-btn" class="btn-royal px-8 py-4 rounded-full font-bold text-lg md:text-xl flex items-center gap-3 shadow-2xl">
+                    <i class="fas fa-gift text-champagne text-xl animate-bounce"></i>
+                    <span>اضغطي لفتح هديتكِ السحرية</span>
+                    <i class="fas fa-sparkles text-champagne"></i>
+                </button>
+            </div>
+
+            <p class="text-white/90 text-xs mt-3 font-medium">
+                (ستعمل معزوفة موسيقية حالمة تلقائياً عند الفتح 🎵)
+            </p>
+
+            <!-- رابط احتياطي سريع -->
+            <button type="button" onclick="forceEnterSite()" class="mt-4 text-champagne/90 underline text-xs hover:text-white transition cursor-pointer bg-transparent border-0">
+                تخطي وفتح الذكريات مباشرة ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. شريط التنقل والموسيقى العائم
+    ========================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-2.5 py-2 md:px-6">
+        <div class="max-w-7xl mx-auto royal-card rounded-full px-3.5 py-2 flex items-center justify-between gap-2">
+            <!-- الشعار -->
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-velvet to-rosePink flex items-center justify-center text-white shadow border border-champagne">
+                    <i class="fas fa-heart text-sm"></i>
+                </div>
+                <div class="hidden sm:block">
+                    <h2 class="font-ruqaa text-velvet text-base leading-none">حكاية ابنتي الغالية</h2>
+                    <span class="text-[11px] text-royalCrimson font-bold">١٨ ربيعاً من الحب</span>
+                </div>
+            </div>
+
+            <!-- روابط التنقل -->
+            <nav class="flex items-center gap-1 sm:gap-2.5 text-xs sm:text-sm font-bold text-velvet">
+                <a href="#hero-section" class="px-2.5 py-1.5 rounded-full hover:bg-softRose transition">البداية</a>
+                <a href="#timeline-section" class="px-2.5 py-1.5 rounded-full hover:bg-softRose transition">محطات العمر</a>
+                <a href="#secrets-section" class="px-2.5 py-1.5 rounded-full hover:bg-softRose transition">صندوق الأسرار</a>
+                <a href="#finale-section" class="px-3 py-1.5 rounded-full bg-velvet text-white hover:bg-deepWine transition shadow-sm">
+                    <i class="fas fa-film ml-1 text-champagne"></i>المفاجأة
+                </a>
+            </nav>
+
+            <!-- مشغل الموسيقى ورفع أغنية -->
+            <div class="flex items-center gap-1.5">
+                <button type="button" id="music-toggle-btn" onclick="toggleMusic()" class="flex items-center gap-2 bg-gradient-to-r from-royalCrimson to-velvet text-white px-3 py-1.5 rounded-full border border-champagne shadow cursor-pointer">
+                    <div id="music-disc" class="w-6 h-6 rounded-full bg-champagne text-velvet flex items-center justify-center text-xs">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <span id="music-label" class="text-xs font-bold hidden md:inline">تشغيل الموسيقى</span>
+                </button>
+
+                <label title="اختيار أغنية من جهازكِ" class="w-9 h-9 rounded-full bg-white text-velvet border border-goldFoil flex items-center justify-center cursor-pointer hover:bg-softRose transition shadow-sm">
+                    <i class="fas fa-upload text-xs"></i>
+                    <input type="file" accept="audio/*" class="hidden" onchange="handleCustomAudio(event)">
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <audio id="custom-audio-el" loop></audio>
+
+    <!-- =========================================================
+         3. المحتوى الرئيسي للموقع
+    ========================================================== -->
+    <main class="relative z-10 pt-24 pb-16">
+
+        <!-- القسم الترحيبي (Hero) -->
+        <section id="hero-section" class="max-w-5xl mx-auto px-4 pt-4 pb-14 text-center">
+            <div class="royal-card rounded-[2.2rem] p-6 sm:p-10 md:p-14 relative overflow-hidden">
+                <!-- زخرفة علوية -->
+                <div class="w-44 sm:w-60 mx-auto mb-4 text-goldFoil">
+                    <svg viewBox="0 0 300 40" fill="none">
+                        <path d="M10 20H115M185 20H290" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M150 4C158 13 168 16 178 20C168 24 158 27 150 36C142 27 132 24 122 20C132 16 142 13 150 4Z" fill="#FF85B3" stroke="#D4AF37" stroke-width="1.5"/>
+                        <circle cx="150" cy="20" r="3.5" fill="#FFF"/>
+                    </svg>
+                </div>
+
+                <!-- اسم الابنة القابل للتعديل -->
+                <div class="inline-flex items-center gap-2 bg-softRose/75 border border-rosePink px-4 py-1.5 rounded-full mb-4">
+                    <span class="text-velvet font-bold text-xs sm:text-sm">إلى أميرتي الجميلة:</span>
+                    <span id="daughter-name-el" contenteditable="true" onblur="saveDaughterName()" class="font-ruqaa text-xl sm:text-2xl text-deepWine font-bold px-2 border-b border-dashed border-velvet focus:outline-none">
+                        ابنتي الغالية
+                    </span>
+                    <i class="fas fa-pen text-[11px] text-velvet/70"></i>
+                </div>
+
+                <h1 class="font-ruqaa text-3xl sm:text-5xl md:text-6xl text-velvet leading-snug mb-5">
+                    ثمانية عشر عاماً.. وأنتِ أجمل أقداري
+                </h1>
+
+                <p class="font-amiri text-xl sm:text-2xl md:text-[26px] text-deepWine leading-loose max-w-3xl mx-auto mb-8">
+                    «يا قطعةً من روحي، ويا ضياءً أشرق في عمري فبدّد كل عتمة.. بالأمسِ كنتُ أتحسس نبضكِ الصغير في أحشائي، واليوم أراكِ شابةً يافعةً تزهو بالحياة. جمعتُ لكِ هنا محطات عمركِ، وصوركِ، ورسائل قلبي التي لم تُكتب إلا لكِ.»
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a href="#timeline-section" class="btn-royal px-7 py-3.5 rounded-full font-bold text-base sm:text-lg flex items-center gap-2.5">
+                        <span>ابدئي رحلة الذكريات</span>
+                        <i class="fas fa-arrow-down animate-bounce"></i>
+                    </a>
+                    <button type="button" onclick="openWelcomeLetter()" class="px-6 py-3.5 rounded-full font-bold text-base sm:text-lg bg-white text-velvet border-2 border-goldFoil hover:bg-softRose/50 transition flex items-center gap-2 shadow cursor-pointer">
+                        <i class="fas fa-envelope-open-text text-royalCrimson text-lg"></i>
+                        <span>اقرئي رسالة الأم الافتتاحية</span>
+                    </button>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-goldFoil/30 flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-velvet font-bold">
+                    <span><i class="fas fa-camera text-royalCrimson ml-1"></i>اضغطي على أي صورة لتغييرها</span>
+                    <span><i class="fas fa-envelope text-royalCrimson ml-1"></i>رسالة سرية في كل مرحلة</span>
+                    <span><i class="fas fa-wand-magic-sparkles text-goldFoil ml-1"></i>المسي الشاشة لتنثر الورود</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- خط الزمن التفاعلي: 8 مراحل من الحمل إلى 18 سنة -->
+        <section id="timeline-section" class="max-w-6xl mx-auto px-4 py-10 relative">
+            <div class="text-center mb-14">
+                <span class="px-4 py-1 rounded-full bg-white text-velvet border border-goldFoil text-xs sm:text-sm font-bold shadow-sm">
+                    ✨ محطات من نور وحب ✨
+                </span>
+                <h2 class="font-ruqaa text-3xl sm:text-5xl text-velvet mt-3 mb-2">
+                    رحلة عمركِ.. خطوةً بخطوة
+                </h2>
+                <p class="font-amiri text-lg sm:text-xl text-deepWine/85 max-w-xl mx-auto">
+                    تنقلي بين محطات حياتكِ، افتحي رسائل أمكِ المخبأة في كل مرحلة، وتأملي كيف كبرتِ أمام عينيّ.
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line"></div>
+                <div id="stages-wrapper" class="space-y-14 md:space-y-20"></div>
+            </div>
+        </section>
+
+        <!-- صندوق أسرار وأمنيات الأم (4 أظرف تفاعلية) -->
+        <section id="secrets-section" class="max-w-6xl mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-velvet to-rosePink text-champagne text-2xl shadow-lg mb-3 border-2 border-champagne">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h2 class="font-ruqaa text-3xl sm:text-5xl text-velvet mb-2">
+                    صندوق رسائل الأم الأبدية
+                </h2>
+                <p class="font-amiri text-lg sm:text-xl text-deepWine/85 max-w-2xl mx-auto">
+                    أظرفٌ كتبتها لكِ بمداد القلب.. اضغطي على كل ظرفٍ لتفتحي رسالة أمكِ في كل لحظات حياتكِ.
+                </p>
+            </div>
+
+            <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- المفاجأة الختامية: فيديو الذكريات + كعكة الـ 18 شمعة -->
+        <section id="finale-section" class="max-w-5xl mx-auto px-4 py-10">
+            <div class="royal-card rounded-[2.2rem] p-6 sm:p-10 md:p-12 border-2 border-goldFoil text-center">
+                <div class="inline-block px-5 py-1 rounded-full bg-velvet text-champagne text-xs sm:text-sm font-bold mb-3 shadow">
+                    🎬 العرض الختامي الخاص بكِ
+                </div>
+                <h2 class="font-ruqaa text-3xl sm:text-5xl text-velvet mb-3">
+                    فيلم الذكريات.. وأمنية الثامنة عشرة
+                </h2>
+                <p class="font-amiri text-lg sm:text-xl text-deepWine/90 max-w-2xl mx-auto mb-8">
+                    شغّلي شريط الذكريات المتحرك الذي يجمع صوركِ مع كلمات أمكِ، أو أضيفي فيديو خاصاً من هاتفكِ أو حاسوبكِ، ثم أطفئي شموعكِ الـ ١٨!
+                </p>
+
+                <!-- إطار الفيديو السينمائي -->
+                <div class="ornate-frame max-w-3xl mx-auto mb-7">
+                    <div class="ornate-frame-inner bg-deepWine aspect-video relative flex items-center justify-center">
+                        <canvas id="memory-reel-canvas" class="w-full h-full block"></canvas>
+                        <video id="custom-video-el" class="w-full h-full object-cover hidden" controls playsinline></video>
+
+                        <div id="reel-overlay" class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center transition-opacity duration-300">
+                            <button type="button" onclick="playMemoryReel()" class="w-20 h-20 rounded-full bg-gradient-to-tr from-goldFoil via-rosePink to-velvet text-white text-3xl flex items-center justify-center shadow-[0_0_28px_rgba(212,175,55,0.9)] border-2 border-white hover:scale-110 transition cursor-pointer">
+                                <i class="fas fa-play mr-[-4px]"></i>
+                            </button>
+                            <span class="text-white font-bold mt-3 text-sm sm:text-base drop-shadow">
+                                اضغطي لتشغيل فيلم ذكرياتكِ الـ ١٨
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم بالفيديو -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+                    <button type="button" onclick="playMemoryReel()" class="btn-royal px-6 py-3 rounded-full font-bold text-sm sm:text-base flex items-center gap-2">
+                        <i class="fas fa-film text-champagne"></i>
+                        <span>إعادة تشغيل شريط الذكريات</span>
+                    </button>
+                    <label class="px-6 py-3 rounded-full font-bold text-sm sm:text-base bg-white text-velvet border-2 border-goldFoil hover:bg-softRose transition flex items-center gap-2 cursor-pointer shadow">
+                        <i class="fas fa-video text-royalCrimson"></i>
+                        <span>إدراج فيديو MP4 من جهازكِ</span>
+                        <input type="file" accept="video/*" class="hidden" onchange="handleCustomVideo(event)">
+                    </label>
+                </div>
+
+                <div class="w-full h-px bg-gradient-to-r from-transparent via-goldFoil to-transparent my-8"></div>
+
+                <!-- كعكة عيد الميلاد التفاعلية بـ 18 شمعة مضيئة -->
+                <div class="max-w-xl mx-auto pt-2">
+                    <h3 class="font-ruqaa text-3xl sm:text-4xl text-velvet mb-2">
+                        🎂 تمنّي أمنية.. وأطفئي شموعكِ الـ ١٨
+                    </h3>
+                    <p class="font-amiri text-lg text-deepWine/85 mb-6">
+                        أغمضي عينيكِ، ادعي الله بما يتمنى قلبكِ، ثم اضغطي على الكعكة لإطفاء الـ ١٨ شمعة وإطلاق الاحتفال!
+                    </p>
+
+                    <div id="cake-container" onclick="toggleCandles()" class="cursor-pointer select-none mx-auto max-w-md p-4 rounded-3xl hover:bg-white/50 transition">
+                        <svg viewBox="0 0 360 245" class="w-full h-auto drop-shadow-xl">
+                            <!-- طبق ذهبي -->
+                            <ellipse cx="180" cy="220" rx="165" ry="18" fill="#D4AF37"/>
+                            <ellipse cx="180" cy="216" rx="156" ry="14" fill="#FFF6CC"/>
+
+                            <!-- الطبقة السفلية -->
+                            <rect x="45" y="145" width="270" height="70" rx="18" fill="#FF85B3"/>
+                            <path d="M45 162 Q78 180 112 162 T180 162 T247 162 T315 162 L315 145 L45 145 Z" fill="#FFF0F5"/>
+
+                            <!-- الطبقة العلوية -->
+                            <rect x="75" y="88" width="210" height="60" rx="15" fill="#E91E63"/>
+                            <path d="M75 103 Q101 120 127 103 T180 103 T232 103 T285 103 L285 88 L75 88 Z" fill="#FFFFFF"/>
+
+                            <!-- رقم 18 -->
+                            <text x="180" y="196" text-anchor="middle" fill="#FFF" font-family="Aref Ruqaa, serif" font-size="34" font-weight="bold">18</text>
+
+                            <!-- 18 شمعة موزعة على صفين (9 في الخلف + 9 في الأمام) -->
+                            <g id="eighteen-candles-group"></g>
+                        </svg>
+
+                        <div id="cake-status-badge" class="mt-2 inline-block px-5 py-2 rounded-full bg-velvet text-white text-sm font-bold shadow">
+                            ✨ اضغطي على الكعكة لإطفاء الـ ١٨ شمعة ✨
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-6 px-4 text-velvet/85 font-amiri text-lg">
+            <p>صُنع بكل حب وحنان العالم.. هدية من أمٍّ تفخر بكِ كل يوم 🌸</p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         4. نافذة الرسالة الملكية المنبثقة (Modal)
+    ========================================================== -->
+    <div id="letter-modal" class="fixed inset-0 z-[9999] hidden items-center justify-center p-4 bg-deepWine/75">
+        <div class="royal-parchment max-w-2xl w-full rounded-[2rem] p-6 sm:p-10 relative max-h-[88vh] overflow-y-auto">
+            <button type="button" onclick="closeLetterModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-softRose text-velvet hover:bg-velvet hover:text-white flex items-center justify-center transition shadow cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-rosePink via-velvet to-deepWine border-2 border-goldFoil flex items-center justify-center text-champagne text-2xl shadow-lg">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="text-center mb-5">
+                <span id="modal-badge" class="inline-block px-4 py-1 rounded-full bg-softRose text-velvet text-xs font-bold mb-2">
+                    رسالة من القلب
+                </span>
+                <h3 id="modal-title" class="font-ruqaa text-2xl sm:text-4xl text-velvet">
+                    عنوان الرسالة
+                </h3>
+            </div>
+
+            <div id="modal-body" class="font-amiri text-xl sm:text-2xl text-deepWine leading-loose space-y-4 text-justify px-1 sm:px-3"></div>
+
+            <div class="mt-8 pt-5 border-t border-goldFoil/40 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-ruqaa text-2xl text-velvet">المحبّة لكِ أبداً.. أمكِ 💕</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="modal-next-btn" class="hidden btn-royal px-5 py-2.5 rounded-full text-sm font-bold">
+                        انتقلي للمفاجأة التالية ✨
+                    </button>
+                    <button type="button" onclick="closeLetterModal()" class="px-5 py-2.5 rounded-full text-sm font-bold bg-softRose text-velvet hover:bg-rosePink hover:text-white transition cursor-pointer">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         5. الأكواد البرمجية الكاملة والمؤمّنة بالكامل
+    ========================================================== -->
+    <script>
+        /* =============================================================
+           أولاً: بيانات المراحل الثمانية (من الحمل إلى 18 سنة)
+        ============================================================= */
+        const stagesData = [
+            {
+                id: 1,
+                ageTag: "مرحلة الحمل • نبضة تحت قلبي",
+                date: "قبل ٩ أشهر من لقائنا الأول",
+                title: "نبضةٌ صغيرةٌ تسكن تحت قلبي",
+                quote: "«حين سمعتُ نبضكِ لأول مرة، أدركتُ أن قلبي لم يعد ينبض لي وحدي.. كنتِ أجمل سرٍّ أحمله في أحشائي.»",
+                description: "تسعة أشهرٍ من الشوق والانتظار، كنتُ أضع يدي على بطني وأهمس لكِ بالدعوات، أتخيل ملامحكِ، وأعدُّ الأيام والليالي لأحتضنكِ بين ذراعي.",
+                img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "رسالتي إليكِ وأنتِ في أحشائي",
+                letterText: [
+                    "ابنتي الحبيبة.. يا من كنتِ حلماً يراودني في كل صلاة، ونبضةً صغيرةً أستشعرها في سكون الليل.",
+                    "في تلك الأشهر، تغيرت حياتي كلها لأجلكِ؛ كنتُ أبتسم كلما تحركتِ، وأشعر أنني أملك الدنيا وما فيها لأنكِ بداخلي. لم أكن قد رأيتُ وجهكِ بعد، لكنني كنتُ أعرف أنكِ ستكونين أجمل هدية وهبني الله إياها في عمري كله."
+                ]
+            },
+            {
+                id: 2,
+                ageTag: "يوم الولادة • أجمل لقاء في الحياة",
+                date: "يوم أشرقت شمس حياتي",
+                title: "أول صرخة.. وأول نظرة حب أبدي",
+                quote: "«في اللحظة التي وضعوكِ فيها على صدري، تلاشى كل ألم الدنيا، وولدتُ أنا من جديدٍ معكِ.»",
+                description: "كانت أناملكِ صغيرة جداً تلتف حول إصبعي، وعيناكِ البريئتان تبحثان عن الأمان. يومها عاهدتُ الله أن أكون لكِ السند والملاذ والحضن الدافئ ما حييت.",
+                img: "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "يوم حملتكِ بين ذراعي لأول مرة",
+                letterText: [
+                    "يا قرة عيني.. لا يمكن للكلمات أن تصف رجفة قلبي حين سمعتُ صوتكِ الأول يملأ الغرفة حياة.",
+                    "نظرتُ إلى وجهكِ الملائكي الصغير وبكيتُ فرحاً؛ كنتِ تشبهين الحلم، ناعمة كبتلة ورد، ونقية كقطرة ندى. في تلك اللحظة أدركتُ المعنى الحقيقي للأمومة، وعلمتُ أن سعادتي أصبحت مرتبطة بابتسامتكِ إلى الأبد."
+                ]
+            },
+            {
+                id: 3,
+                ageTag: "العام الأول • خطواتكِ الأولى",
+                date: "شمعتكِ الأولى وضحكتكِ",
+                title: "خطواتٌ متعثرة نحو حضني",
+                quote: "«كم كانت فرحتي عظيمة وأنتِ تخطين خطواتكِ الأولى نحوي فاتحةً ذراعيكِ الصغيرتين!»",
+                description: "عامٌ كاملٌ من السهر والضحكات، تعلمتِ فيه كيف تبتسمين، وكيف تخطين خطواتكِ الأولى وسط تصفيقي ودموع فرحي.",
+                img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "في عيد ميلادكِ الأول",
+                letterText: [
+                    "صغيرتي التي أتمت عامها الأول.. كنتُ أراقب كل حركةٍ منكِ بانبهار، وكأنني أكتشف العالم من خلال عينيكِ.",
+                    "حين خطوتِ أولى خطواتكِ نحوي، شعرتُ أنكِ تخطين في قلبي لا على الأرض. أطفأنا شمعتكِ الأولى، ودعوتُ الله أن ييسر لكِ كل خطوة تخطينها في دروب الحياة."
+                ]
+            },
+            {
+                id: 4,
+                ageTag: "العام الثاني • عالمكِ الصغير",
+                date: "أجمل كلمة نطقها لسانكِ",
+                title: "حين نطقتِ كلمة «ماما»",
+                quote: "«كلمةٌ من أربعة حروف، لكنها كانت أجمل لحنٍ سمعته أذناي في الوجود كله.»",
+                description: "بدأتِ تملئين البيت ثرثرةً بريئة وضحكاتٍ ترنّ كالأجراس. كنتِ تركضين خلفي في كل مكان وكأنني عالمكِ الوحيد.",
+                img: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "إلى طفلتي الثرثارة الجميلة",
+                letterText: [
+                    "ابنتي الحبيبة.. ما زال صدى صوتكِ الطفولي وأنتِ تنادينني «ماما» يتردد في أعماق قلبي كل يوم.",
+                    "كنتِ كالفراشة الملونة تتنقلين في أرجاء المنزل، تملئين زواياه بهجةً ونوراً. كانت براءتكِ وعفويتكِ تداوي كل تعبٍ أشعر به."
+                ]
+            },
+            {
+                id: 5,
+                ageTag: "خمس سنوات • أميرتي الصغيرة",
+                date: "أميرتي ذات الفستان الوردي",
+                title: "أميرتي الصغيرة وأحلام الطفولة",
+                quote: "«كنتِ ترتدين فساتينكِ الوردية وتدورين كالأميرات، فكنتُ أرى فيكِ أجمل أميرة في الكون.»",
+                description: "سنوات البراءة واللعب، حيث كنتُ أصفف شعركِ كل صباح وأربط لكِ الشرائط الوردية، وأستمع لحكاياتكِ الخيالية بشغف.",
+                img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "إلى أميرتي الصغيرة ذات الخمسة أعوام",
+                letterText: [
+                    "أميرتي الصغيرة.. كم اشتقتُ لتلك اللحظات التي كنتُ أمشط فيها شعركِ وأقبّل وجنتيكِ قبل خروجكِ للعب.",
+                    "كنتِ تسألينني عن كل شيء بفضولٍ جميل، وتخبرينني أنكِ حين تكبرين ستصبحين مثلي.. ولم تكوني تعلمين أنني كنتُ أتمنى أن تصبحي أفضل مني في كل شيء."
+                ]
+            },
+            {
+                id: 6,
+                ageTag: "عشر سنوات • نجمة تضيء أيامنا",
+                date: "عقدٌ من الفخر والنجاح",
+                title: "حقيبتكِ المدرسية وخطوات التفوق",
+                quote: "«كم كنتُ فخورةً بكِ وأنا أراكِ تجتهدين وتتفوقين، ترفعين رأسي عالياً بذكائكِ وأخلاقكِ.»",
+                description: "كبرتِ قليلاً، وأصبحت لكِ أحلامكِ ودفاتركِ وصديقاتكِ. كنتُ أتابع نجاحاتكِ بعينين تلمعان فخراً وامتناناً لله.",
+                img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "إلى تلميذتي المتفوقة وفخر قلبي",
+                letterText: [
+                    "بنيتي الغالية.. في سن العاشرة بدأت ملامح شخصيتكِ القوية والذكية تتشكل أمام عيني.",
+                    "كنتُ أراكِ تجلسين بين كتبكِ ودفاتركِ بكل جدٍّ واجتهاد، وكنتُ أدعو الله في سري أن يفتح لكِ أبواب العلم والحكمة، وأن يجعلكِ دائماً في المقدمة."
+                ]
+            },
+            {
+                id: 7,
+                ageTag: "خمس عشرة سنة • زهرة تتفتح بثقة",
+                date: "ربيعكِ الخامس عشر",
+                title: "تتفتحين كوردةٍ ندية في بستان العمر",
+                quote: "«أصبحتِ صديقتي ورفيقة روحي، نتبادل الأسرار والضحكات، وأرى فيكِ انعكاساً لأجمل ما فيّ.»",
+                description: "مرحلة النضج والوعي، حيث لم تعودي مجرد طفلة صغيرة، بل أصبحتِ رفيقتي التي أستشيرها وأفرح برؤية جمال روحها وعقلها.",
+                img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "إلى صديقتي وابنتي في ربيعها الخامس عشر",
+                letterText: [
+                    "حبيبة قلبي.. في الخامسة عشرة من عمركِ، تحولت علاقتنا إلى صداقةٍ أبدية لا تشبه أي علاقة أخرى.",
+                    "أصبحتُ أرى فيكِ الحكمة واللطف والجمال الداخلي قبل الخارجي. فخورةٌ جداً بقلبكِ الطيب، وبحيائكِ، وبكل خطوة تخطينها نحو مستقبلكِ."
+                ]
+            },
+            {
+                id: 8,
+                ageTag: "الثامنة عشرة • فخري الأبدي وتاج رأسي",
+                date: "عيد ميلادكِ الثامن عشر الملكي",
+                title: "أصبحتِ شابةً يافعةً تضيء الدنيا",
+                quote: "«اليوم تتمّين ١٨ عاماً.. وكأنني أغمضتُ عيني وفتحتهما فوجدتُ طفلتي الصغيرة قد أصبحت سيدةً رائعة!»",
+                description: "ها أنتِ اليوم تقفين على أعتاب مرحلة جديدة من حياتكِ، بكامل أنوثتكِ ووعيكِ وطموحكِ. ستبقين دائماً وأبداً طفلتي المدللة مهما كبرتِ.",
+                img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+                letterTitle: "رسالة الـ ١٨ عاماً.. من قلب أمكِ",
+                letterText: [
+                    "ابنتي الغالية، وجميلتي التي أتمت اليوم عامها الثامن عشر..",
+                    "أكتب لكِ هذه الكلمات ودموع الفرح تسبق حروفي؛ ثمانية عشر عاماً مرت كأنها حلمٌ جميل، كنتِ فيها مصدر قوتي، وبهجة أيامي، وأجمل إنجازاتي في هذه الحياة.",
+                    "اليوم تدخلين مرحلة الشباب والنضج، وأريدكِ أن تتذكري دائماً: مهما كبرتِ، ومهما بلغتِ من نجاحات، ومهما أخذتكِ الدنيا.. سيبقى حضني هو بيتكِ الأول، وسيبقى قلبي يدعو لكِ في كل سجدة بالتوفيق والسعادة والستر. كل عام وأنتِ بخير يا قطعةً من روحي."
+                ]
+            }
+        ];
+
+        const envelopesData = [
+            {
+                icon: "fa-heart-pulse",
+                title: "عندما تشتاقين إليّ",
+                subtitle: "رسالة عناق عن بُعد",
+                text: [
+                    "يا روح أمكِ.. إن شعرتِ يوماً بالشوق إليّ، فضعي يدكِ على قلبكِ؛ ستجدينني هناك في كل نبضة.",
+                    "المسافات والأيام لا تزيد حبنا إلا عمقاً. تذكري ضحكاتنا معاً، وتذكري أنني أشتاق إليكِ في كل لحظة أكثر مما تتخيلين."
+                ]
+            },
+            {
+                icon: "fa-crown",
+                title: "عندما تحققين حلمكِ",
+                subtitle: "رسالة فخر واعتزاز",
+                text: [
+                    "كنتُ واثقةً منذ يومكِ الأول أنكِ خُلقتِ لتكوني في القمة! اليوم يرفرف قلبي فرحاً بكِ.",
+                    "هذا النجاح هو ثمرة تعبكِ وطموحكِ، وأنا أسعد إنسانة في الكون لأنني أرى ثمرة عمري تتألق وتنجح."
+                ]
+            },
+            {
+                icon: "fa-compass",
+                title: "نصيحتي لكِ في الحياة",
+                subtitle: "وصية قلب أم",
+                text: [
+                    "ابنتي الغالية.. كوني دائماً قويةً بلطفكِ، عزيزةً بأخلاقكِ، ولا تسمحي لأي شيء أن يطفئ نور قلبكِ الجميل.",
+                    "اختاري من يقدّر قيمتكِ، واجعلي رضا الله نصب عينيكِ، وتذكري أنني سندكِ الذي لا يميل أبداً."
+                ]
+            },
+            {
+                icon: "fa-hands-praying",
+                title: "دعائي الدائم لكِ",
+                subtitle: "ميثاق حب لا ينتهي",
+                text: [
+                    "اللهم إني استودعتك ابنتي، قلبها، وصحتها، ومستقبلها، وسعادتها في الدنيا والآخرة.",
+                    "اللهم ارزقها حظاً يسرّ خاطرها، ورفقةً صالحة، ووفقها لما تحب وترضى، واحفظها بعينك التي لا تنام."
+                ]
+            }
+        ];
+
+        /* =============================================================
+           ثانياً: دالة فتح صندوق الهدية (مضمونة العمل 100% على الهاتف والكمبيوتر)
+        ============================================================= */
+        let giftAlreadyOpened = false;
+
+        function openGiftSequence(e) {
+            if (e && e.type === 'touchstart') {
+                // منع تكرار الحدث مرتين على الهاتف
+                e.preventDefault();
+            }
+            if (giftAlreadyOpened) return;
+            giftAlreadyOpened = true;
+
+            try {
+                const boxEl = document.getElementById('gift-box-3d');
+                if (boxEl) boxEl.classList.add('gift-opened');
+            } catch (err) {}
+
+            try {
+                triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 32);
+            } catch (err) {}
+
+            try {
+                startMelody();
+            } catch (err) {}
+
+            setTimeout(() => {
+                forceEnterSite();
+            }, 650);
+        }
+
+        function forceEnterSite() {
+            const screen = document.getElementById('gift-intro-screen');
+            if (screen) {
+                screen.classList.add('intro-hidden');
+                setTimeout(() => {
+                    screen.style.display = 'none';
+                }, 850);
+            }
+        }
+
+        /* =============================================================
+           ثالثاً: بناء المراحل والأظرف والشموع الـ 18
+        ============================================================= */
+        function renderStages() {
+            const wrapper = document.getElementById('stages-wrapper');
+            if (!wrapper) return;
+            wrapper.innerHTML = '';
+
+            stagesData.forEach((st, idx) => {
+                let savedImg = st.img;
+                let savedDate = st.date;
+                try {
+                    savedImg = localStorage.getItem(`gift18_img_${st.id}`) || st.img;
+                    savedDate = localStorage.getItem(`gift18_date_${st.id}`) || st.date;
+                } catch (e) {}
+
+                const isReverse = idx % 2 === 1;
+                const nextAction = idx < stagesData.length - 1
+                    ? `<a href="#stage-card-${st.id + 1}" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-velvet bg-white hover:bg-softRose border border-rosePink transition flex items-center gap-1.5">
+                         <span>المرحلة التالية</span><i class="fas fa-arrow-down text-royalCrimson"></i>
+                       </a>`
+                    : `<a href="#secrets-section" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-velvet bg-champagne/70 hover:bg-champagne border border-goldFoil transition flex items-center gap-1.5">
+                         <span>صندوق الأسرار</span><i class="fas fa-sparkles text-velvet"></i>
+                       </a>`;
+
+                const html = `
+                <div id="stage-card-${st.id}" class="relative flex flex-col md:flex-row items-center gap-6 md:gap-12 ${isReverse ? 'md:flex-row-reverse' : ''}">
+                    <!-- رقم المرحلة على خط الزمن -->
+                    <div class="hidden md:flex absolute right-1/2 translate-x-1/2 w-11 h-11 rounded-full bg-gradient-to-tr from-velvet to-rosePink border-4 border-champagne text-white items-center justify-center shadow-lg z-20 font-bold text-sm">
+                        ${st.id}
+                    </div>
+
+                    <!-- عمود الصورة -->
+                    <div class="w-full md:w-1/2 ${isReverse ? 'md:pr-10' : 'md:pl-10'}">
+                        <div class="ornate-frame group">
+                            <div class="ornate-frame-inner aspect-[4/3]">
+                                <img id="stage-photo-${st.id}" src="${savedImg}" alt="${st.title}"
+                                     onerror="this.src='https://placehold.co/800x600/FFD6E7/9D174D?text=${encodeURIComponent(st.ageTag)}'"
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute top-3 right-3 bg-velvet/95 text-champagne px-3.5 py-1 rounded-full text-xs font-bold border border-goldFoil shadow">
+                                    ${st.ageTag}
+                                </div>
+                                <label class="absolute bottom-3 left-3 bg-white/95 hover:bg-velvet text-velvet hover:text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-md border border-rosePink flex items-center gap-1.5 cursor-pointer transition">
+                                    <i class="fas fa-camera"></i>
+                                    <span>تغيير الصورة</span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="uploadStagePhoto(${st.id}, event)">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- عمود المحتوى والرسالة -->
+                    <div class="w-full md:w-1/2 ${isReverse ? 'md:pl-10' : 'md:pr-10'}">
+                        <div class="royal-card rounded-3xl p-6 sm:p-8">
+                            <div class="inline-flex items-center gap-2 bg-softRose/80 text-velvet px-3.5 py-1 rounded-full text-xs font-bold mb-3 border border-rosePink/50">
+                                <i class="far fa-calendar-alt text-royalCrimson"></i>
+                                <span contenteditable="true" onblur="saveStageDate(${st.id}, this.innerText)" class="focus:outline-none border-b border-dashed border-velvet/50">${savedDate}</span>
+                            </div>
+
+                            <h3 class="font-ruqaa text-2xl sm:text-3xl text-velvet mb-3 leading-snug">
+                                ${st.title}
+                            </h3>
+
+                            <blockquote class="font-amiri text-xl sm:text-2xl text-deepWine font-bold bg-blush border-r-4 border-goldFoil p-4 rounded-xl mb-4 leading-relaxed">
+                                ${st.quote}
+                            </blockquote>
+
+                            <p class="text-sm sm:text-base text-deepWine/90 leading-relaxed mb-6">
+                                ${st.description}
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-goldFoil/30">
+                                <button type="button" onclick="openStageModal(${st.id})" class="btn-royal px-5 py-3 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2">
+                                    <span>افتحي رسالة أمكِ السرية 💌</span>
+                                </button>
+                                ${nextAction}
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+                wrapper.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function renderEnvelopes() {
+            const grid = document.getElementById('envelopes-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            envelopesData.forEach((env, idx) => {
+                const html = `
+                <div onclick="openEnvelopeModal(${idx})" class="envelope-card royal-card rounded-3xl p-6 text-center flex flex-col items-center justify-between border-2 border-goldFoil/50 hover:border-goldFoil relative overflow-hidden">
+                    <!-- مثلث غطاء الظرف العلوي -->
+                    <div class="envelope-flap absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-softRose to-transparent opacity-60 pointer-events-none"></div>
+
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rosePink to-velvet text-white flex items-center justify-center text-2xl shadow-md mb-4 border-2 border-champagne">
+                        <i class="fas ${env.icon}"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-royalCrimson block mb-1">${env.subtitle}</span>
+                        <h3 class="font-ruqaa text-2xl text-velvet mb-3 leading-snug">${env.title}</h3>
+                    </div>
+                    <span class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-velvet text-white text-xs font-bold shadow">
+                        <i class="fas fa-envelope text-champagne"></i>
+                        <span>افتحي الظرف</span>
+                    </span>
+                </div>`;
+                grid.insertAdjacentHTML('beforeend', html);
+            });
+        }
+
+        function renderEighteenCandles() {
+            const group = document.getElementById('eighteen-candles-group');
+            if (!group) return;
+            let svg = '';
+            // 9 شموع في الصف الخلفي + 9 شموع في الصف الأمامي = 18 شمعة
+            for (let i = 0; i < 18; i++) {
+                const isBackRow = i < 9;
+                const col = isBackRow ? i : i - 9;
+                const x = isBackRow ? 95 + col * 21 : 90 + col * 22;
+                const y = isBackRow ? 46 : 56;
+                const h = isBackRow ? 42 : 34;
+                const fill = i % 2 === 0 ? '#FFF' : '#FFD6E7';
+
+                svg += `
+                <g>
+                    <rect x="${x}" y="${y}" width="6" height="${h}" rx="2.5" fill="${fill}" stroke="#D4AF37" stroke-width="1"/>
+                    <path class="candle-flame" d="M${x + 3} ${y - 16} Q${x + 8} ${y - 7} ${x + 3} ${y - 1} Q${x - 2} ${y - 7} ${x + 3} ${y - 16} Z" fill="#FFD700"/>
+                </g>`;
+            }
+            group.innerHTML = svg;
+        }
+
+        /* =============================================================
+           رابعاً: حفظ الصور والأسماء والتواريخ بأمان
+        ============================================================= */
+        function saveDaughterName() {
+            try {
+                const el = document.getElementById('daughter-name-el');
+                if (el) localStorage.setItem('gift18_daughter_name', el.innerText.trim());
+            } catch (e) {}
+        }
+
+        function saveStageDate(id, text) {
+            try {
+                localStorage.setItem(`gift18_date_${id}`, text.trim());
+            } catch (e) {}
+        }
+
+        function uploadStagePhoto(id, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                const imgEl = document.getElementById(`stage-photo-${id}`);
+                if (imgEl) imgEl.src = dataUrl;
+                try {
+                    localStorage.setItem(`gift18_img_${id}`, dataUrl);
+                } catch (err) {
+                    // في حال كانت الصورة كبيرة جداً على localStorage، تبقى معروضة في الجلسة الحالية
+                }
+                triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 18);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =============================================================
+           خامساً: النوافذ المنبثقة للرسائل السرية
+        ============================================================= */
+        function showModal(badge, title, paragraphs, nextStageId) {
+            document.getElementById('modal-badge').innerText = badge;
+            document.getElementById('modal-title').innerText = title;
+            const body = document.getElementById('modal-body');
+            body.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+
+            const nextBtn = document.getElementById('modal-next-btn');
+            if (nextStageId) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.onclick = function () {
+                    closeLetterModal();
+                    const target = document.getElementById(`stage-card-${nextStageId}`);
+                    if (target) target.scrollIntoView({ behavior: 'smooth' });
+                };
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('letter-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLetterModal() {
+            const modal = document.getElementById('letter-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openWelcomeLetter() {
+            showModal(
+                "رسالة الأم الافتتاحية",
+                "إلى ابنتي.. أجمل هدايا السماء",
+                [
+                    "بنيتي الحبيبة وقرة عيني..",
+                    "ثمانية عشر عاماً مضت منذ أن أشرق وجهكِ في حياتي، فملأها نوراً وبهجةً ومعنى. في كل عامٍ كنتِ تكبرين أمام عينيّ، ويكبر معكِ فخري وحبي ودعائي لكِ.",
+                    "صنعتُ لكِ هذا الموقع ليكون ذكرى خالدة تحكي لكِ كم أنتِ غالية على قلبي، وكم كنتُ سعيدةً بكل لحظةٍ عشتها معكِ منذ كنتِ نبضةً صغيرة تحت قلبي وحتى اليوم."
+                ],
+                1
+            );
+        }
+
+        function openStageModal(id) {
+            const st = stagesData.find(s => s.id === id);
+            if (!st) return;
+            const nextId = id < stagesData.length ? id + 1 : null;
+            showModal(st.ageTag, st.letterTitle, st.letterText, nextId);
+        }
+
+        function openEnvelopeModal(idx) {
+            const env = envelopesData[idx];
+            if (!env) return;
+            showModal(env.subtitle, env.title, env.text, null);
+        }
+
+        /* =============================================================
+           سادساً: الموسيقى الهادئة المدمجة (Web Audio API + رفع MP3)
+        ============================================================= */
+        let audioCtx = null;
+        let melodyInterval = null;
+        let isMusicActive = false;
+        let usingCustomSong = false;
+
+        function startMelody() {
+            if (usingCustomSong) {
+                const el = document.getElementById('custom-audio-el');
+                el.play().catch(() => {});
+                updateMusicUI(true);
+                return;
+            }
+            if (isMusicActive) return;
+
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                // نغمات صندوق موسيقى هادئ ورومانسي
+                const notes = [523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99, 659.25];
+                let step = 0;
+
+                const playNote = () => {
+                    if (!isMusicActive || !audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.15);
+                    step++;
+                };
+
+                isMusicActive = true;
+                updateMusicUI(true);
+                playNote();
+                melodyInterval = setInterval(playNote, 650);
+            } catch (e) {}
+        }
+
+        function stopMelody() {
+            isMusicActive = false;
+            clearInterval(melodyInterval);
+            const el = document.getElementById('custom-audio-el');
+            if (el) el.pause();
+            updateMusicUI(false);
+        }
+
+        function toggleMusic() {
+            if (isMusicActive) {
+                stopMelody();
+            } else {
+                startMelody();
+            }
+        }
+
+        function updateMusicUI(playing) {
+            const disc = document.getElementById('music-disc');
+            const label = document.getElementById('music-label');
+            if (playing) {
+                if (disc) disc.classList.add('disc-spinning');
+                if (label) label.innerText = 'الموسيقى تعمل';
+            } else {
+                if (disc) disc.classList.remove('disc-spinning');
+                if (label) label.innerText = 'تشغيل الموسيقى';
+            }
+        }
+
+        function handleCustomAudio(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            stopMelody();
+            usingCustomSong = true;
+            const el = document.getElementById('custom-audio-el');
+            el.src = URL.createObjectURL(file);
+            el.play().then(() => {
+                isMusicActive = true;
+                updateMusicUI(true);
+            }).catch(() => {});
+        }
+
+        /* =============================================================
+           سابعاً: ورود 3D حقيقية تدور وتتساقط في الخلفية (Three.js خفيف 60fps)
+        ============================================================= */
+        function initThreeRoses() {
+            const canvas = document.getElementById('roses-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 120);
+                camera.position.z = 34;
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+
+                const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+                scene.add(ambient);
+
+                const dirLight = new THREE.DirectionalLight(0xffd6e7, 1.1);
+                dirLight.position.set(14, 24, 18);
+                scene.add(dirLight);
+
+                // بناء وردة 3D منحوتة بطبقات بتلات + قلب ذهبي + أوراق خضراء
+                function createRoseGroup(petalHex) {
+                    const group = new THREE.Group();
+                    const petalMat = new THREE.MeshPhongMaterial({
+                        color: petalHex,
+                        shininess: 55,
+                        specular: 0xffe4ec,
+                        side: THREE.DoubleSide
+                    });
+                    const goldMat = new THREE.MeshPhongMaterial({ color: 0xd4af37, shininess: 80 });
+                    const leafMat = new THREE.MeshPhongMaterial({ color: 0x2e7d32, side: THREE.DoubleSide });
+
+                    // قلب الوردة الذهبي
+                    const center = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), goldMat);
+                    center.position.y = 0.25;
+                    group.add(center);
+
+                    // 3 طبقات من البتلات المنحنية
+                    const layers = [
+                        { count: 4, radius: 0.38, scale: 0.75, tilt: 0.45 },
+                        { count: 6, radius: 0.72, scale: 1.05, tilt: 0.78 },
+                        { count: 7, radius: 1.05, scale: 1.3, tilt: 1.08 }
+                    ];
+                    const petalGeo = new THREE.SphereGeometry(0.52, 8, 6, 0, Math.PI, 0, Math.PI * 0.75);
+
+                    layers.forEach((layer, lIdx) => {
+                        for (let i = 0; i < layer.count; i++) {
+                            const angle = (i / layer.count) * Math.PI * 2 + lIdx * 0.45;
+                            const petal = new THREE.Mesh(petalGeo, petalMat);
+                            petal.position.set(Math.cos(angle) * layer.radius, -lIdx * 0.1, Math.sin(angle) * layer.radius);
+                            petal.rotation.set(layer.tilt, -angle + Math.PI / 2, 0);
+                            petal.scale.set(layer.scale, layer.scale, 0.58);
+                            group.add(petal);
+                        }
+                    });
+
+                    // ورقتان خضراوان أسفل الوردة
+                    const leafGeo = new THREE.SphereGeometry(0.45, 6, 5);
+                    for (let j = 0; j < 2; j++) {
+                        const leaf = new THREE.Mesh(leafGeo, leafMat);
+                        const a = j * Math.PI;
+                        leaf.position.set(Math.cos(a) * 0.7, -0.45, Math.sin(a) * 0.7);
+                        leaf.scale.set(1.2, 0.15, 0.6);
+                        leaf.rotation.y = a;
+                        group.add(leaf);
+                    }
+
+                    return group;
+                }
+
+                const palette = [0xff69b4, 0xff85b3, 0xd81b60, 0xf48fb1, 0xad1457];
+                const count = window.innerWidth < 768 ? 14 : 22;
+                const roses = [];
+
+                for (let i = 0; i < count; i++) {
+                    const rose = createRoseGroup(palette[i % palette.length]);
+                    rose.position.set(
+                        (Math.random() - 0.5) * 60,
+                        (Math.random() - 0.5) * 48,
+                        (Math.random() - 0.5) * 20
+                    );
+                    rose.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+                    const s = 0.45 + Math.random() * 0.45;
+                    rose.scale.set(s, s, s);
+
+                    rose.userData = {
+                        fall: 0.03 + Math.random() * 0.035,
+                        rx: (Math.random() - 0.5) * 0.02,
+                        ry: (Math.random() - 0.5) * 0.025,
+                        rz: (Math.random() - 0.5) * 0.015,
+                        sway: Math.random() * Math.PI * 2,
+                        swaySpeed: 0.015 + Math.random() * 0.015
+                    };
+
+                    scene.add(rose);
+                    roses.push(rose);
+                }
+
+                function animateRoses() {
+                    requestAnimationFrame(animateRoses);
+                    if (document.hidden) return;
+
+                    for (let i = 0; i < roses.length; i++) {
+                        const r = roses[i];
+                        const d = r.userData;
+                        r.position.y -= d.fall;
+                        d.sway += d.swaySpeed;
+                        r.position.x += Math.sin(d.sway) * 0.025;
+                        r.rotation.x += d.rx;
+                        r.rotation.y += d.ry;
+                        r.rotation.z += d.rz;
+
+                        if (r.position.y < -27) {
+                            r.position.y = 27;
+                            r.position.x = (Math.random() - 0.5) * 60;
+                        }
+                    }
+                    renderer.render(scene, camera);
+                }
+
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+
+                animateRoses();
+            } catch (err) {
+                // في حال عدم توفر WebGL يستمر الموقع بالعمل دون أي توقف
+            }
+        }
+
+        /* =============================================================
+           ثامناً: تطاير القلوب والورود عند اللمس أو النقر في أي مكان
+        ============================================================= */
+        const bCanvas = document.getElementById('burst-canvas');
+        const bCtx = bCanvas ? bCanvas.getContext('2d') : null;
+        let particles = [];
+        let burstRunning = false;
+
+        function resizeBurst() {
+            if (!bCanvas) return;
+            bCanvas.width = window.innerWidth;
+            bCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBurst);
+        resizeBurst();
+
+        function triggerBurst(x, y, amount = 12) {
+            if (!bCtx) return;
+            const icons = ['🌹', '🌸', '💖', '✨', '🌷', '💕'];
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2 + Math.random() * 5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2,
+                    g: 0.13,
+                    alpha: 1,
+                    size: 16 + Math.random() * 12,
+                    icon: icons[Math.floor(Math.random() * icons.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 7
+                });
+            }
+            if (!burstRunning) {
+                burstRunning = true;
+                requestAnimationFrame(loopBurst);
+            }
+        }
+
+        function loopBurst() {
+            bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.g;
+                p.alpha -= 0.022;
+                p.rot += p.vRot;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                bCtx.save();
+                bCtx.globalAlpha = p.alpha;
+                bCtx.translate(p.x, p.y);
+                bCtx.rotate((p.rot * Math.PI) / 180);
+                bCtx.font = `${p.size}px serif`;
+                bCtx.textAlign = 'center';
+                bCtx.textBaseline = 'middle';
+                bCtx.fillText(p.icon, 0, 0);
+                bCtx.restore();
+            }
+            if (particles.length > 0) {
+                requestAnimationFrame(loopBurst);
+            } else {
+                burstRunning = false;
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            triggerBurst(e.clientX, e.clientY, 10);
+        });
+
+        /* =============================================================
+           تاسعاً: شريط الذكريات السينمائي + كعكة الـ 18 شمعة
+        ============================================================= */
+        let reelInterval = null;
+
+        function playMemoryReel() {
+            const overlay = document.getElementById('reel-overlay');
+            const canvas = document.getElementById('memory-reel-canvas');
+            const videoEl = document.getElementById('custom-video-el');
+
+            videoEl.classList.add('hidden');
+            videoEl.pause();
+            canvas.classList.remove('hidden');
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+
+            if (!isMusicActive) startMelody();
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = 960;
+            canvas.height = 540;
+
+            let idx = 0;
+            let prog = 0;
+            clearInterval(reelInterval);
+
+            const imgs = stagesData.map(st => {
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                try {
+                    im.src = localStorage.getItem(`gift18_img_${st.id}`) || st.img;
+                } catch (e) {
+                    im.src = st.img;
+                }
+                return im;
+            });
+
+            reelInterval = setInterval(() => {
+                const st = stagesData[idx];
+                const im = imgs[idx];
+
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, '#5E0B2B');
+                grad.addColorStop(0.5, '#9D174D');
+                grad.addColorStop(1, '#4A0E24');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.strokeStyle = '#D4AF37';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+                if (im.complete && im.naturalWidth > 0) {
+                    const zoom = 1 + prog * 0.08;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(50, 60, 380, 415, 20);
+                    ctx.clip();
+                    ctx.drawImage(im, 50 - (zoom - 1) * 190, 60 - (zoom - 1) * 207, 380 * zoom, 415 * zoom);
+                    ctx.restore();
+
+                    ctx.strokeStyle = '#F5E6B8';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.roundRect(50, 60, 380, 415, 20);
+                    ctx.stroke();
+                }
+
+                ctx.fillStyle = '#F5E6B8';
+                ctx.font = 'bold 20px Tajawal, sans-serif';
+                ctx.textAlign = 'right';
+                ctx.fillText(`✨ ${st.ageTag} ✨`, canvas.width - 55, 115);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 32px "Aref Ruqaa", serif';
+                ctx.fillText(st.title, canvas.width - 55, 175);
+
+                ctx.fillStyle = '#FFD6E7';
+                ctx.font = '24px Amiri, serif';
+                const words = st.quote.split(' ');
+                let line = '';
+                let y = 245;
+                for (let n = 0; n < words.length; n++) {
+                    const test = line + words[n] + ' ';
+                    if (ctx.measureText(test).width > 430 && n > 0) {
+                        ctx.fillText(line, canvas.width - 55, y);
+                        line = words[n] + ' ';
+                        y += 38;
+                    } else {
+                        line = test;
+                    }
+                }
+                ctx.fillText(line, canvas.width - 55, y);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                ctx.fillRect(55, canvas.height - 42, canvas.width - 110, 6);
+                ctx.fillStyle = '#D4AF37';
+                ctx.fillRect(55, canvas.height - 42, (canvas.width - 110) * ((idx + prog) / stagesData.length), 6);
+
+                prog += 0.015;
+                if (prog >= 1) {
+                    prog = 0;
+                    idx++;
+                    if (idx >= stagesData.length) {
+                        clearInterval(reelInterval);
+                        overlay.style.opacity = '1';
+                        overlay.style.pointerEvents = 'auto';
+                    }
+                }
+            }, 45);
+        }
+
+        function handleCustomVideo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            clearInterval(reelInterval);
+            const canvas = document.getElementById('memory-reel-canvas');
+            const overlay = document.getElementById('reel-overlay');
+            const videoEl = document.getElementById('custom-video-el');
+
+            canvas.classList.add('hidden');
+            overlay.style.display = 'none';
+            videoEl.classList.remove('hidden');
+            videoEl.src = URL.createObjectURL(file);
+            videoEl.play();
+        }
+
+        let candlesOut = false;
+        function toggleCandles() {
+            const flames = document.querySelectorAll('.candle-flame');
+            const badge = document.getElementById('cake-status-badge');
+            if (!candlesOut) {
+                flames.forEach(f => f.style.display = 'none');
+                candlesOut = true;
+                badge.innerHTML = '🎉 تحققت أمنيتكِ بإذن الله! كل عام وأنتِ أجمل ١٨ عاماً 💖';
+                badge.classList.add('bg-goldFoil', 'text-deepWine');
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        triggerBurst(Math.random() * window.innerWidth, Math.random() * (window.innerHeight * 0.7), 26);
+                    }, i * 220);
+                }
+            } else {
+                flames.forEach(f => f.style.display = 'block');
+                candlesOut = false;
+                badge.innerHTML = '✨ اضغطي على الكعكة لإطفاء الـ ١٨ شمعة ✨';
+                badge.classList.remove('bg-goldFoil', 'text-deepWine');
+            }
+        }
+
+        /* =============================================================
+           تهيئة الصفحة وربط أحداث اللمس والنقر فوراً
+        ============================================================= */
+        function initApp() {
+            try {
+                const savedName = localStorage.getItem('gift18_daughter_name');
+                if (savedName) {
+                    document.getElementById('daughter-name-el').innerText = savedName;
+                }
+            } catch (e) {}
+
+            renderStages();
+            renderEnvelopes();
+            renderEighteenCandles();
+            initThreeRoses();
+
+            const triggerArea = document.getElementById('gift-trigger-area');
+            const openBtn = document.getElementById('open-gift-btn');
+            if (triggerArea) {
+                triggerArea.addEventListener('click', openGiftSequence);
+                triggerArea.addEventListener('touchstart', openGiftSequence, { passive: false });
+            }
+            if (openBtn) {
+                openBtn.addEventListener('click', openGiftSequence);
+                openBtn.addEventListener('touchstart', openGiftSequence, { passive: false });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
